@@ -1,0 +1,142 @@
+/* P3M VAT-Threshold Gross-Receipts Monitor — the few components the shared kit
+   does not carry: the threshold gauge, alert cards, level chips and the
+   checklist. Everything is built from the kit's own tokens so light and dark
+   both work without a second set of colours. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 8px; font-size: .98rem; }
+.panel h3.sub .count, .count { font-family: var(--mono); font-size: .74rem; font-weight: 500; color: var(--ink-3); margin-left: 6px; }
+.panel p.hint { font-size: .85rem; color: var(--ink-3); max-width: 76ch; margin: 10px 0 12px; }
+.panel p.hint code { font-family: var(--mono); font-size: .85em; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+
+/* The kit styles text and number inputs; dates and files need the same. */
+input[type=date], input[type=file] {
+  width: 100%; font: inherit; font-size: .95rem; padding: 10px 13px; border-radius: 9px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink);
+}
+a.btn { text-decoration: none; display: inline-block; }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+.empty { font-size: .9rem; color: var(--ink-3); }
+
+.asofline { display: flex; gap: 12px; align-items: flex-end; margin: 22px 0 0; }
+.asofline .field { margin: 0; flex: 0 1 300px; }
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+/* alerts, worst first */
+.alert { border: 1px solid var(--line); border-left: 4px solid var(--line-2); border-radius: var(--radius);
+  background: var(--surface-2); padding: 13px 16px; margin: 0 0 10px; }
+.alert h3 { margin: 0 0 3px; font-size: .98rem; }
+.alert p { margin: 0; font-size: .88rem; color: var(--ink-2); max-width: 80ch; }
+.alert.red { border-left-color: var(--bad); background: color-mix(in srgb, var(--bad) 7%, var(--surface)); }
+.alert.red h3 { color: var(--bad); }
+.alert.amber { border-left-color: var(--warn); background: color-mix(in srgb, var(--warn) 7%, var(--surface)); }
+.alert.amber h3 { color: var(--warn); }
+.alert.ok { border-left-color: var(--ok); background: color-mix(in srgb, var(--ok) 7%, var(--surface)); }
+.alert.ok h3 { color: var(--ok); }
+
+/* the two gauges */
+.gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0 4px; }
+.gaugecard { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; background: var(--surface); min-width: 0; }
+.gaugecard .k { font-size: .74rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .05em; }
+.gaugecard .window { font-size: .8rem; color: var(--ink-3); margin: 1px 0 8px; }
+.gaugecard .v { font-size: 1.7rem; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.gaugecard .of { font-size: .85rem; color: var(--ink-2); margin: 2px 0 10px; }
+.gaugecard svg.gauge { display: block; width: 100%; height: 26px; border-radius: 6px; }
+.gaugecard .legend { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  font-family: var(--mono); font-size: .7rem; color: var(--ink-3); margin: 6px 0 10px; }
+.gaugecard dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 0; font-size: .86rem; }
+.gaugecard dt { color: var(--ink-3); }
+.gaugecard dd { margin: 0; text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.gaugecard dd.over { color: var(--bad); font-weight: 700; }
+
+svg.gauge .g-track { fill: var(--surface-2); stroke: var(--line); }
+svg.gauge .g-fill { fill: var(--ok); }
+svg.gauge .g-fill.watch, svg.gauge .g-fill.near { fill: var(--warn); }
+svg.gauge .g-fill.critical, svg.gauge .g-fill.crossed { fill: var(--bad); }
+svg.gauge .g-tick { stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 3 3; }
+svg.gauge .g-line { stroke: var(--ink); stroke-width: 4; }
+
+/* level chip */
+.chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono);
+  font-size: .72rem; padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+  border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); }
+.chip::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--ink-3); }
+.chip.clear { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, var(--line)); }
+.chip.clear::before { background: var(--ok); }
+.chip.watch, .chip.near { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, var(--line)); }
+.chip.watch::before, .chip.near::before { background: var(--warn); }
+.chip.critical, .chip.crossed { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 40%, var(--line)); }
+.chip.critical::before, .chip.crossed::before { background: var(--bad); }
+.chip.plain::before { display: none; }
+
+/* small label for the basis of a checklist step */
+.basis { display: inline-block; font-family: var(--mono); font-size: .68rem; padding: 2px 7px; margin-left: 6px;
+  border-radius: 5px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-3); vertical-align: 2px; }
+.basis.code, .basis.bir { color: var(--tool-text); border-color: color-mix(in srgb, var(--tool) 35%, var(--line)); }
+
+/* facts strip: pace and the shift summary */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 0 0 10px; }
+.facts .f { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); padding: 10px 12px; min-width: 0; }
+.facts .f .l { font-size: .7rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.facts .f .n { font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.facts .f .s { font-size: .76rem; color: var(--ink-3); }
+.facts .f.red { border-left: 3px solid var(--bad); }
+.facts .f.red .n { color: var(--bad); }
+.facts .f.amber { border-left: 3px solid var(--warn); }
+.facts .f.amber .n { color: var(--warn); }
+.facts .f.ok { border-left: 3px solid var(--ok); }
+
+/* tables */
+.tablewrap { overflow-x: auto; }
+table.ledger { min-width: 720px; }
+table.ledger td.mono { font-family: var(--mono); font-size: .8rem; }
+table.ledger td.acts { white-space: nowrap; text-align: right; }
+table.ledger td.neg { color: var(--bad); }
+table.ledger tr.editing td { background: color-mix(in srgb, var(--tool) 8%, transparent); }
+table.ledger tr.later td { color: var(--ink-3); }
+table.ledger button { font: inherit; font-size: .76rem; cursor: pointer; padding: 4px 9px; border-radius: 7px;
+  border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); margin-left: 4px; }
+table.ledger button:hover { color: var(--ink); border-color: var(--ink-3); }
+table.ledger button.danger:hover { color: var(--bad); border-color: var(--bad); }
+#months-table { min-width: 560px; }
+
+/* checklist */
+ul.ticks { list-style: none; padding: 0; margin: 0; }
+ul.ticks li { border-top: 1px solid var(--line); padding: 11px 2px; }
+ul.ticks label { display: flex; gap: 11px; align-items: baseline; cursor: pointer; }
+ul.ticks input { margin: 0; flex: none; }
+ul.ticks .t { font-weight: 600; font-size: .93rem; }
+ul.ticks .d { display: block; font-size: .85rem; color: var(--ink-2); margin-top: 3px; font-weight: 400; max-width: 78ch; }
+ul.ticks .c { display: block; font-family: var(--mono); font-size: .72rem; color: var(--ink-3); margin-top: 4px; }
+ul.ticks li.done .t { color: var(--ink-3); text-decoration: line-through; }
+
+#import-report .warn-list { margin: 10px 0 0; padding-left: 20px; }
+#import-report .warn-list li, #load-warnings li { font-size: .83rem; color: var(--warn); margin: 3px 0; }
+
+#data-file { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 26ch; }
+#data-file-full { overflow-wrap: anywhere; white-space: pre-wrap; }
+
+@media (max-width: 720px) {
+  .gauges { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  /* Two date inputs side by side are unreadable at phone width, and a date
+     input will not shrink below its own controls. */
+  .row2, .row3 { grid-template-columns: 1fr; }
+  #data-file { display: none; }
+  .brand .tag { display: none; }
+  .gaugecard .v { font-size: 1.4rem; }
+}
+
+@media print {
+  .tabs, .flash, .asofline, .btnrow, form { display: none; }
+  .panel { border: none; padding: 0; margin: 0; }
+  .hero .lede, .hero .who { display: none; }
+  ul.ticks li, .alert, .facts .f { break-inside: avoid; }
+}

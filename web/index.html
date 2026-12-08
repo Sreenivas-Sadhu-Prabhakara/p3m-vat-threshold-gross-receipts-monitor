@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>P3M VAT-Threshold Gross-Receipts Monitor · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> VAT Threshold Monitor <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your ledger is stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Tax · Philippines</p>
+    <h1>₱3M VAT-threshold gross-receipts monitor</h1>
+    <p class="lede">A non-VAT business that sells more than ₱3,000,000 in twelve months must register for VAT. Log or import your sales, watch the gauge climb toward the line, get warned before you reach it, and follow the checklist to change over cleanly if you do.</p>
+    <div class="who">
+      <span class="pill">Non-VAT sole proprietors, professionals and small corporations</span>
+      <span class="pill reg">NIRC sec. 109(1) · sec. 236(G)</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <div class="asofline">
+    <div class="field">
+      <label for="asof">As of <span class="hint">leave at today, or pick a date to look back or ahead</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+    <button class="btn ghost" type="button" id="asof-today">Today</button>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="gauge" aria-pressed="true">Gauge</button>
+    <button type="button" data-tab="receipts" aria-pressed="false">Sales ledger</button>
+    <button type="button" data-tab="import" aria-pressed="false">Import &amp; export</button>
+    <button type="button" data-tab="shift" aria-pressed="false">Shift to VAT</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── gauge ───────── -->
+  <section class="card panel" id="panel-gauge">
+    <h2>How close are you to the line?</h2>
+    <div id="alerts"></div>
+
+    <div class="gauges">
+      <div class="gaugecard" id="gauge-rolling"></div>
+      <div class="gaugecard" id="gauge-year"></div>
+    </div>
+    <p class="hint">The twelve-month measure is the one that decides registration: section 236(G) looks at gross sales for the past twelve months, not the calendar year, so the line can be crossed across a New Year without either year looking large. The calendar-year measure is shown because the 8% income tax option is tested on the year. Sales you marked exempt are left out of both.</p>
+
+    <h3 class="sub">Recent pace</h3>
+    <div id="pace"></div>
+
+    <h3 class="sub">Last twelve months</h3>
+    <div class="tablewrap">
+      <table class="breakdown" id="months-table">
+        <thead>
+          <tr><th>Month</th><th class="num">Sales that count</th><th class="num">Exempt, left out</th><th class="num">Twelve-month total</th><th>Standing</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">This reads your ledger and nothing else. A sale you did not enter is not in the gauge, and an entry typed wrongly stays wrong. The threshold, the alert levels and the register-by rule are settings you can change — check them against current BIR rules before relying on a date shown here.</p>
+  </section>
+
+  <!-- ───────── ledger ───────── -->
+  <section class="card panel" id="panel-receipts" hidden>
+    <h2 id="entry-heading">Add a sale</h2>
+    <form id="entry-form" autocomplete="off">
+      <div class="row3">
+        <div class="field">
+          <label for="e-date">Invoice date</label>
+          <div class="inp"><input type="date" id="e-date" required></div>
+        </div>
+        <div class="field">
+          <label for="e-amount">Amount <span class="hint">gross; negative for a return</span></label>
+          <div class="inp has-pre"><span class="pre">₱</span><input type="text" id="e-amount" inputmode="decimal" required placeholder="12,500.00"></div>
+        </div>
+        <div class="field">
+          <label for="e-class">Counts toward the threshold?</label>
+          <select id="e-class">
+            <option value="counted">Yes — an ordinary sale</option>
+            <option value="exempt">No — VAT-exempt in its own right</option>
+          </select>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="e-ref">Invoice no. <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="e-ref" maxlength="200" placeholder="SI-000123"></div>
+        </div>
+        <div class="field">
+          <label for="e-note">Customer or note <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="e-note" maxlength="200"></div>
+        </div>
+        <div class="field">
+          <label for="e-source">Branch or line <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="e-source" maxlength="200"></div>
+        </div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="entry-save">Add to ledger</button>
+        <button class="btn ghost" type="button" id="entry-cancel" hidden>Cancel edit</button>
+      </div>
+    </form>
+    <p class="hint">Enter invoices one by one, a day's takings as one line, or a month's total dated on its last day — the gauge only needs dated amounts. Record the gross amount before any percentage tax. Mark a sale exempt only if it is exempt under its own paragraph of section 109(1), such as unprocessed agricultural food products; if you are unsure, leave it counted.</p>
+
+    <h3 class="sub">Ledger <span class="count" id="entry-count"></span></h3>
+    <div class="tablewrap">
+      <table class="breakdown ledger" id="entry-table">
+        <thead>
+          <tr><th>Date</th><th class="num">Amount</th><th>Counts</th><th>Invoice no.</th><th>Customer or note</th><th>Branch or line</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="entry-empty" hidden>Nothing in the ledger yet. Add a sale above, or import a spreadsheet under Import &amp; export.</p>
+    <div class="btnrow"><button class="btn ghost" type="button" id="entry-more" hidden>Show the whole ledger</button></div>
+  </section>
+
+  <!-- ───────── import & export ───────── -->
+  <section class="card panel" id="panel-import" hidden>
+    <h2>Import a spreadsheet of sales</h2>
+    <div class="field">
+      <label for="import-file">CSV file <span class="hint">exported from your spreadsheet, POS or invoicing software</span></label>
+      <input type="file" id="import-file" accept=".csv,text/csv,text/plain">
+    </div>
+    <div class="field">
+      <label for="import-mode">What to do with it</label>
+      <select id="import-mode">
+        <option value="append">Add to the ledger, skipping invoices already there</option>
+        <option value="replace">Replace the whole ledger with this file</option>
+      </select>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="import-run">Import</button>
+      <a class="btn ghost" id="export-link" href="api/receipts.csv">Download the ledger as CSV</a>
+    </div>
+    <div id="import-report"></div>
+    <h3 class="sub">What the file should look like</h3>
+    <pre>date,amount,class,reference,note,source
+2026-03-15,12500.00,counted,SI-000123,Dela Cruz Trading,Main
+2026-03-15,-500.00,counted,CM-000004,returned item,Main
+3/16/2026,"₱8,250.00",exempt,SI-000124,rice (unprocessed),Market stall</pre>
+    <p class="hint">Only <code>date</code> and <code>amount</code> are required. With a header row the columns can be in any order and under the names people actually use — <code>Invoice Date</code>, <code>Gross Sales</code>, <code>Invoice No</code>, <code>Customer</code>, <code>Branch</code> — and columns the tool does not know are ignored. Dates are read as <code>YYYY-MM-DD</code>, or month first when written with slashes (<code>3/16/2026</code> is 16 March). A row that cannot be read is skipped and reported with its line number; the rest of the file still comes in. When adding, a row is treated as already in the ledger only if its invoice number, date and amount all match — rows without an invoice number are always added.</p>
+  </section>
+
+  <!-- ───────── shift to VAT ───────── -->
+  <section class="card panel" id="panel-shift" hidden>
+    <h2>Shifting from non-VAT to VAT</h2>
+    <div id="shift-summary"></div>
+    <h3 class="sub">Checklist <span class="count" id="shift-count"></span></h3>
+    <ul class="ticks" id="shift-list"></ul>
+    <div class="btnrow"><button class="btn ghost" type="button" id="shift-print">Print the checklist</button></div>
+    <p class="note">A checklist to work through with your accountant or your Revenue District Office, not a substitute for either. Each step names the section of the Tax Code or the BIR form it rests on; steps marked <em>practice</em> rest on no rule. Filing channels and deadlines change — confirm them before you act.</p>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Settings</h2>
+    <form id="settings-form" autocomplete="off">
+      <div class="field">
+        <label for="s-business">Business name <span class="hint">optional; shown on the printed checklist</span></label>
+        <div class="inp"><input type="text" id="s-business" maxlength="200"></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="s-threshold">VAT threshold <span class="hint">check current rules</span></label>
+          <div class="inp has-pre"><span class="pre">₱</span><input type="text" id="s-threshold" inputmode="decimal" required></div>
+        </div>
+        <div class="field">
+          <label for="s-rate">VAT rate <span class="hint">check current rules</span></label>
+          <div class="inp has-suf"><input type="text" id="s-rate" inputmode="decimal" required><span class="suf">%</span></div>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label for="s-tier1">First alert <span class="hint">this tool's convention</span></label>
+          <div class="inp has-suf"><input type="text" id="s-tier1" inputmode="decimal" required><span class="suf">%</span></div>
+        </div>
+        <div class="field">
+          <label for="s-tier2">Second alert</label>
+          <div class="inp has-suf"><input type="text" id="s-tier2" inputmode="decimal" required><span class="suf">%</span></div>
+        </div>
+        <div class="field">
+          <label for="s-tier3">Final alert</label>
+          <div class="inp has-suf"><input type="text" id="s-tier3" inputmode="decimal" required><span class="suf">%</span></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="s-deadline">Register by the end of <span class="hint">check current rules</span></label>
+          <select id="s-deadline">
+            <option value="0">the month the threshold is crossed</option>
+            <option value="1">the month after the crossing</option>
+            <option value="2">the second month after the crossing</option>
+            <option value="3">the third month after the crossing</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="s-pace">Average the pace over <span class="hint">recent complete months</span></label>
+          <select id="s-pace">
+            <option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option>
+            <option value="6">6 months</option><option value="12">12 months</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="s-registered">VAT-registered from <span class="hint">the effective date on your updated Certificate of Registration; leave empty while non-VAT</span></label>
+        <div class="inp"><input type="date" id="s-registered"></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save settings</button>
+        <button class="btn ghost" type="button" id="settings-defaults">Fill in the defaults</button>
+      </div>
+    </form>
+    <p class="note">The ₱3,000,000 threshold and the 12% rate are the figures in the National Internal Revenue Code as this tool was written. Either can be amended by law, so they are settings rather than constants. The register-by rule defaults to the end of the month after the month of crossing, which is how the BIR's guidance is commonly read; confirm it with your Revenue District Office. The alert levels are this tool's own and have no legal meaning.</p>
+    <h3 class="sub">Where your data is</h3>
+    <p class="hint">One file on this machine, written only when you save something. Back it up by copying it. Nothing is sent anywhere.</p>
+    <pre id="data-file-full"></pre>
+    <div id="load-warnings"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your ledger stays on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

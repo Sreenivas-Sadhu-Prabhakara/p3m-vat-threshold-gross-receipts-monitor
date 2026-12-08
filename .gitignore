@@ -1,0 +1,18 @@
+# the built binary
+/p3m-vat-threshold-gross-receipts-monitor
+/p3m-vat-threshold-gross-receipts-monitor.exe
+
+# the ledger — these are the owner's own sales figures, never commit them
+*-data.json
+*-data.json.tmp-*
+gross-receipts.csv
+
+# scratch space for local test runs
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

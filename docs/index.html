@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>P3M VAT-Threshold Gross-Receipts Monitor · Open MSME</title>
+<meta name="description" content="A free, single-binary monitor for Philippine non-VAT businesses: log or import your sales and watch both measures the Tax Code tests against the ₱3,000,000 VAT registration threshold — the past twelve months and the calendar year — with alerts before the line, the dates that follow a crossing, and a checklist for shifting to VAT.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> VAT Threshold Monitor <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Tax · Philippines</p>
+    <h1>₱3M VAT-threshold gross-receipts monitor</h1>
+    <p class="lede">A non-VAT business that sells more than ₱3,000,000 in twelve months must register for VAT. Most owners find out afterwards, from an assessment. This keeps a running ledger of sales, watches both measures the Tax Code actually tests, warns before the line rather than after it, and — if the line has gone by — says which dates now apply and what has to be done.</p>
+    <div class="who">
+      <span class="pill">Non-VAT sole proprietors, professionals and small corporations</span>
+      <span class="pill reg">NIRC sec. 109(1)(BB) · sec. 236(G)</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>The problem</h2>
+    <p>Crossing the threshold is not an event anybody announces. There is no letter, no portal warning and no counter anywhere that is watching for you. A business that has grown steadily for two years simply becomes VAT-liable one day, keeps issuing non-VAT invoices because nothing visible has changed, and discovers the position months later — by which time the VAT on everything sold since is owed, <strong>without the input tax credits</strong> that a registered seller would have had against it, and with surcharge, interest and compromise penalties on top.</p>
+    <p>The arithmetic that would have prevented this is not hard. It is just nobody's job, and it cannot be done from a single number. That is what this tool is for.</p>
+
+    <h2>There are two measures, and they are not the same</h2>
+    <p>This is the part most spreadsheets get wrong.</p>
+    <p><strong>Section 236(G)</strong> — the mandatory-registration rule — looks at gross sales or receipts for <strong>the past twelve months</strong>. Not the calendar year: any twelve consecutive months. A business can cross the line across a New Year with neither calendar year ever looking large, which is exactly the case a year-to-date total cannot see.</p>
+    <p><strong>Section 109(1)(BB)</strong> — the exemption the business is relying on — is framed around <strong>gross annual sales</strong>, and it is the same measure the <strong>8% income tax option</strong> for sole proprietors and professionals is tested against under <strong>section 24(A)(2)(b)</strong>: that option is open only while gross sales and receipts for the year stay within the VAT threshold.</p>
+    <p>So the tool shows both gauges side by side, computes alerts from each, and says plainly which one decides what. The twelve-month gauge decides whether you must register. The calendar-year gauge decides whether the 8% option is still yours.</p>
+
+    <h3>A rolling twelve months, computed properly</h3>
+    <p>The twelve-month total is recomputed as a <em>window</em>, not as a running sum. It moves not only when a sale is added but when an old sale drops out of the back of the window — which means the total can fall as well as rise, and a crossing can happen on a day with no sale on it. The tool finds the <strong>first day</strong> on which the window stood above the line, examines every day on which the window could have changed, and reports that date. A twelve-month total that has since come back under the line does not undo the crossing, and the tool says so.</p>
+    <p>Sales returns and credit notes go in as negative amounts and reduce the window they fall in.</p>
+
+    <h2>What it tells you</h2>
+
+    <h3>Before the line</h3>
+    <p>Three alert tiers — <strong>70%, 85% and 95%</strong> of the threshold by default, all editable — on each gauge, with the headroom stated in pesos: how much more you can sell inside the window before the total passes the line. The last twelve calendar months are listed with the window total at the end of each, so you can see the shape of the approach rather than one number.</p>
+
+    <h3>The pace projection</h3>
+    <p>Your sales that count, averaged over the last few complete calendar months (three by default, editable), carried forward to answer two questions a gauge cannot: <strong>which month does the twelve-month total cross in</strong> at this pace, and <strong>does the calendar year end over the line</strong>. This matters for a reason beyond planning: section 236(G) also requires registration where there are <em>reasonable grounds to believe</em> that gross sales for the next twelve months will exceed the threshold. An average is a warning, not a finding — the tool labels it as one — but it is the figure the question is usually argued over.</p>
+
+    <h3>After the line</h3>
+    <p>If the window has crossed, the tool reports the crossing date and the two dates that follow from it as the tool is configured: the date VAT applies from, and the date the registration should be updated by. <strong>Both are shown as derived from your own settings and both carry an instruction to check them against current BIR rules</strong> — see <em>What this tool does not assert</em> below.</p>
+    <p>It also sizes the gap. For sales made while liable but not yet registered, it estimates the VAT two ways: <strong>on top</strong> of the recorded figures, and <strong>inclusive</strong> — the tax if the sales as recorded are treated as already containing it, which is the harsher reading and the one that applies when an invoice did not state the tax separately. That is the tax alone. Surcharge, interest and compromise penalties are <strong>not</strong> computed here, and the tool says so plainly rather than implying the estimate is the whole exposure.</p>
+
+    <h3>The shift to VAT</h3>
+    <p>Twelve steps, in the order they are usually done, each marked with what it rests on — a section of the Tax Code, a named BIR form, or ordinary good sense with no rule behind it — and ticked off as you go. Among them: updating the registration on <strong>BIR Form 1905</strong>; collecting the updated Certificate of Registration (<strong>Form 2303</strong>); switching to VAT invoices under <strong>sections 113 and 237</strong>, with a new Authority to Print (<strong>Form 1906</strong>) or a reconfigured POS; counting beginning inventory on the changeover day to support the <strong>transitional input tax under section 111(A)</strong>; filing the final percentage tax return (<strong>Form 2551Q</strong>, section 116); calendaring the first quarterly VAT return (<strong>Form 2550Q</strong>, section 114(A)); and settling the 8% income tax option.</p>
+    <p>The inventory count is the step people lose money on. The transitional input tax can only be claimed from a list taken at the changeover — miss the day and the credit is gone, and nobody will remind you.</p>
+
+    <h2>The rules it implements</h2>
+    <table class="breakdown">
+      <thead><tr><th>Rule</th><th>Instrument</th></tr></thead>
+      <tbody>
+        <tr><td>Mandatory VAT registration once gross sales or receipts for the past twelve months exceed the threshold, or where there are reasonable grounds to believe the next twelve months will</td><td>NIRC sec. 236(G)</td></tr>
+        <tr><td>The exemption for sales not exceeding the threshold, and the exempt transactions that are left out of the figure in their own right</td><td>NIRC sec. 109(1), incl. (BB)</td></tr>
+        <tr><td>A person who becomes liable to VAT is allowed a transitional input tax on beginning inventory</td><td>NIRC sec. 111(A)</td></tr>
+        <tr><td>Input tax is creditable only on a VAT invoice in the buyer's registered name and TIN</td><td>NIRC sec. 110</td></tr>
+        <tr><td>The quarterly VAT return, due within twenty-five days after the close of the taxable quarter</td><td>NIRC sec. 114(A) · BIR Form 2550Q</td></tr>
+        <tr><td>VAT invoicing requirements: the tax shown as a separate item, the seller's TIN and VAT-registered marking</td><td>NIRC secs. 113 and 237 · BIR Form 1906</td></tr>
+        <tr><td>Percentage tax on a non-VAT seller, covering the period up to the day VAT starts</td><td>NIRC sec. 116 · BIR Form 2551Q</td></tr>
+        <tr><td>The 8% income tax option is open only while gross sales and receipts for the year do not exceed the VAT threshold</td><td>NIRC sec. 24(A)(2)(b)</td></tr>
+        <tr><td>Updating registration information from non-VAT to VAT</td><td>BIR Form 1905 · Certificate of Registration, BIR Form 2303</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Figures, and where they come from</h2>
+    <p>Every figure the tool computes with is a setting the owner can change, because every one of them is a rule that can be amended. The defaults:</p>
+    <table class="breakdown">
+      <thead><tr><th>Figure</th><th>Default</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td>The threshold</td><td>₱3,000,000</td><td>The VAT threshold stated in the NIRC as amended. Editable, because it has been changed before.</td></tr>
+        <tr><td>VAT rate used to size the exposure</td><td>12%</td><td>The standard rate. Editable.</td></tr>
+        <tr><td>Alert tiers</td><td>70%, 85%, 95%</td><td><strong>This tool's own convention.</strong> No authority sets warning levels.</td></tr>
+        <tr><td>Months averaged for the pace projection</td><td>3 complete months</td><td><strong>This tool's own convention.</strong></td></tr>
+        <tr><td>VAT applies from</td><td>The first day of the month after the crossing</td><td>Derived, and labelled "check current BIR rules".</td></tr>
+        <tr><td>Register by</td><td>The end of the month after the crossing month</td><td>Derived from a setting, and labelled "check current BIR rules".</td></tr>
+        <tr><td>Surcharge, interest, compromise penalty</td><td><strong>Not computed at all</strong></td><td>See below.</td></tr>
+      </tbody>
+    </table>
+
+    <details class="assumptions">
+      <summary>What this tool does not assert, and why</summary>
+      <p><strong>No filing deadline is asserted as fact.</strong> The timing mechanics around updating a registration have moved more than once, and the practice of individual Revenue District Offices varies. Rather than print a date that might be wrong, the tool derives a register-by date from a setting you can change, shows the rule it used, and tells you on the face of the alert to confirm it with the BIR or your RDO. The default — the end of the month after the month of crossing — is a convention, not a quotation.</p>
+      <p><strong>No surcharge, interest or compromise penalty is computed.</strong> These depend on the amount, the period, the nature of the failure, and a schedule that is revised. The tool estimates the <em>tax</em> on sales made while liable and not registered, states twice that it is the tax alone, and stops there. An estimate that looked like the full exposure would be worse than no estimate.</p>
+      <p><strong>Nothing is classified for you.</strong> The tool does not decide which of your sales are VAT-exempt in their own right under another paragraph of section 109(1) — unprocessed agricultural food products, educational services, residential leases below their own ceilings and the rest. You mark an entry <em>exempt</em> and it is left out of the figure tested against the threshold; you mark it <em>counted</em> and it is in. The default is <em>counted</em>, because leaving a sale out of the threshold figure should be a deliberate act, and because getting that choice wrong in the generous direction is what produces the assessment this tool exists to prevent.</p>
+      <p><strong>The threshold is per taxpayer, not per branch or per line of business.</strong> Everything under one TIN adds up. The tool has an optional <em>source</em> field on each entry so you can tag a branch or a sales channel, but the gauge totals them: that is the rule, and separating them would be a comfortable lie.</p>
+      <p><strong>Exactly ₱3,000,000 is inside, not over.</strong> Section 109(1) exempts sales that "do not exceed" the threshold, so the line is crossed only above it. The tool follows that boundary.</p>
+      <p><strong>No rate, form number or section number was invented.</strong> Every instrument named above exists and is cited by its real number. Where the tool could not state something with confidence, it is a setting with a "check current rules" label on it instead.</p>
+    </details>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>Two gauges, not one</h3>
+        <p>The rolling twelve months that decides registration, and the calendar year that decides the 8% option — side by side, each with its own tier alerts and its own headroom figure.</p>
+      </div>
+      <div class="feat">
+        <h3>The crossing date, found properly</h3>
+        <p>The first day the twelve-month window stood above the line, found by examining every day the window could have changed — including days with no sale, when an old sale drops out of the back.</p>
+      </div>
+      <div class="feat">
+        <h3>Pace projection</h3>
+        <p>Recent complete months averaged and carried forward: which month the window crosses in, and whether the calendar year ends over. Labelled an average, never a forecast.</p>
+      </div>
+      <div class="feat">
+        <h3>Exposure, sized honestly</h3>
+        <p>VAT on sales made while liable but unregistered, computed both on-top and VAT-inclusive, stated as the tax alone before any surcharge, interest or penalty — none of which this tool computes.</p>
+      </div>
+      <div class="feat">
+        <h3>A twelve-step shift checklist</h3>
+        <p>Each step marked as resting on the Tax Code, on a named BIR form, or on nothing but good sense — with the inventory count that the transitional input tax depends on placed where it has to happen.</p>
+      </div>
+      <div class="feat">
+        <h3>Spreadsheet in and out</h3>
+        <p>Import a CSV from your own books — common column headings recognised, a bad row warned about by line number rather than the whole file refused — and export the ledger the same way.</p>
+      </div>
+      <div class="feat">
+        <h3>Exempt sales kept separate</h3>
+        <p>Mark a sale exempt in its own right under another paragraph of section 109(1) and it is reported, but kept out of the figure tested against the threshold.</p>
+      </div>
+      <div class="feat">
+        <h3>Look back, or look ahead</h3>
+        <p>Every figure is computed as of a date you choose. Set it to a past date to see what the position was then; set it forward and entries not yet reached are counted out and reported.</p>
+      </div>
+      <div class="feat">
+        <h3>Exact money, always</h3>
+        <p>Every amount is an integer number of centavos from end to end. No binary floating point touches a peso anywhere in this tool.</p>
+      </div>
+    </div>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># build it once, then run the binary anywhere
+go build -o p3m-vat-threshold-gross-receipts-monitor .
+./p3m-vat-threshold-gross-receipts-monitor
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./p3m-vat-threshold-gross-receipts-monitor -addr 127.0.0.1:8137 -data ~/sales.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+    <p>Start by setting the threshold and your business name under <strong>Settings</strong>, then either type sales in under <strong>Sales ledger</strong> or import a CSV. An entry can be one invoice, one day's takings or one month's total — whichever your books are kept in. The gauge works the same way; only the precision of the crossing date changes.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It holds your sales entries, your checklist ticks and your settings. It is written with owner-only permissions, and written atomically — to a temporary file in the same directory, then renamed into place — so an interrupted write cannot corrupt what you already had. Back it up by copying that one file.</p>
+    <p><strong>These are the owner's own sales figures</strong>, which is about as sensitive as a small business's data gets. Nothing leaves the machine. The interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no analytics, no update check, no third-party script or font, and no connection to the BIR or to anybody else. There is no upload, no sync and no cloud copy, and there is not going to be one.</p>
+
+    <div class="note">
+      <p><strong>This is a monitoring aid, not tax advice, and not a filing service.</strong> It submits nothing on your behalf and is connected to no government system. It knows only what you typed in: a sale you did not enter cannot appear in the total, a sale entered on the wrong date stays on the wrong date, and a sale wrongly marked exempt is silently missing from the figure that matters.</p>
+      <p>The threshold, the rate, the alert tiers and the derived dates are all settings, and all of them can be changed by law. <strong>Confirm the current threshold, the current rate, the filing mechanics and the deadlines with the Bureau of Internal Revenue, your Revenue District Office, or your own accountant before acting on anything here</strong> — particularly before concluding that you are safely inside the line.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
